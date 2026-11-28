@@ -1,0 +1,22 @@
+name: Crypto v2 Scanner
+
+on:
+  schedule:
+    # Dar 4 taasani 4h candle close zalyavar 2 minitani run hoil (UTC)
+    - cron: '2 0,4,8,12,16,20 * * *'
+  workflow_dispatch: # Manual test sathi button
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install libraries
+        run: pip install ccxt pandas numpy feedparser vaderSentiment requests
+      - name: Run Scanner
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: python crypto_signal_bot.py
